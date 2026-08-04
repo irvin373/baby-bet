@@ -1,0 +1,58 @@
+import { formatAvgDate, formatWeightKg } from "@/lib/format";
+import type { PoolStats } from "@/lib/poolStats";
+import { YourCallBadge } from "@/components/YourCallBadge";
+
+export function Dashboard1d({
+  stats,
+  poolCode,
+}: {
+  stats: PoolStats;
+  poolCode: string;
+}) {
+  return (
+    <div className="mx-auto max-w-sm rounded-lg border border-black/10 bg-white p-4 shadow-sm">
+      <div className="mb-3 flex justify-between text-sm text-gray-500">
+        <span>LA APUESTA</span>
+        <span>quedan {stats.daysRemaining}d</span>
+      </div>
+
+      <h1 className="mb-4 text-2xl font-hand">
+        {Math.round(stats.boyPct)} / {Math.round(stats.girlPct)}
+      </h1>
+
+      <div className="mb-3 flex h-32 overflow-hidden rounded-lg border-2 border-black">
+        <div
+          className="flex flex-col justify-center bg-blue-100 pl-3"
+          style={{ flexBasis: `${stats.boyPct}%` }}
+        >
+          <span className="font-hand text-lg">NIÑO</span>
+          <span className="font-hand text-3xl">{Math.round(stats.boyPct)}%</span>
+          <span className="text-sm text-gray-600">{stats.boyCount} apuestas</span>
+        </div>
+        <div
+          className="flex flex-col justify-center bg-pink-100 pl-3"
+          style={{ flexBasis: `${stats.girlPct}%` }}
+        >
+          <span className="font-hand text-lg text-gray-600">NIÑA</span>
+          <span className="font-hand text-3xl text-gray-600">
+            {Math.round(stats.girlPct)}%
+          </span>
+          <span className="text-sm text-gray-600">{stats.girlCount} apuestas</span>
+        </div>
+      </div>
+
+      <YourCallBadge poolCode={poolCode} />
+
+      <div className="mt-4 border-t border-dashed border-gray-400 pt-3">
+        <div className="mb-2 flex justify-between text-base">
+          <span>Fecha de llegada</span>
+          <span>{formatAvgDate(stats.avgGuessDate)}</span>
+        </div>
+        <div className="flex justify-between text-base">
+          <span>Peso</span>
+          <span>{formatWeightKg(stats.avgWeightOz)}</span>
+        </div>
+      </div>
+    </div>
+  );
+}
