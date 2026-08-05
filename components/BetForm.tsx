@@ -48,7 +48,7 @@ export function BetForm({ poolCode }: { poolCode: string }) {
       guessWeightOz: Number(guessWeightOz),
       guessLengthIn: guessLengthIn ? Number(guessLengthIn) : undefined,
     });
-    router.push("/dashboard");
+    router.refresh();
   }
 
   return (
