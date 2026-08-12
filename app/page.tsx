@@ -12,9 +12,9 @@ export default async function Home() {
   return (
     <main className="min-h-screen bg-[#f0eee9] px-4 py-10">
       {stats ? (
-        <div className="mx-auto flex max-w-sm flex-col gap-6">
-          <Dashboard1d stats={stats} poolCode={POOL_CODE} />
+        <div className="mx-auto flex max-w-4xl flex-col items-start gap-6 sm:flex-row sm:justify-center">
           <BetSlipGate poolCode={POOL_CODE} />
+          <Dashboard1d stats={stats} poolCode={POOL_CODE} />
         </div>
       ) : (
         <>

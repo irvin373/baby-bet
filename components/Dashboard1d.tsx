@@ -10,7 +10,7 @@ export function Dashboard1d({
   poolCode: string;
 }) {
   return (
-    <div className="mx-auto max-w-sm rounded-lg border border-black/10 bg-white p-4 shadow-sm">
+    <div className="mx-auto max-w-lg rounded-lg border border-black/10 bg-white p-4 shadow-sm">
       <div className="mb-3 flex justify-between text-sm text-gray-500">
         <span>LA APUESTA</span>
         <span>quedan {stats.daysRemaining}d</span>
