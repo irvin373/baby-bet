@@ -60,7 +60,7 @@ export function Dashboard1d({
 
       <div className="mt-4 border-t border-dashed border-gray-400 pt-3">
         <div className="flex justify-between text-base">
-          <span>Fecha de llegada</span>
+          <span>Fecha de llegada Promedio: </span>
           <span>{formatAvgDate(stats.avgGuessDate)}</span>
         </div>
       </div>
