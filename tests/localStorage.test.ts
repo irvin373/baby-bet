@@ -5,7 +5,6 @@ const bet = {
   guestName: "Jamie",
   pick: "boy" as const,
   guessDate: "2026-08-19",
-  guessWeightOz: 116,
   guessLengthIn: 20,
 };
 

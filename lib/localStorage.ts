@@ -2,7 +2,6 @@ export type LocalBet = {
   guestName: string;
   pick: "boy" | "girl";
   guessDate: string;
-  guessWeightOz: number;
   guessLengthIn?: number;
 };
 

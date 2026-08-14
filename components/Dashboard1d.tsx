@@ -1,4 +1,4 @@
-import { formatAvgDate, formatWeightKg } from "@/lib/format";
+import { formatAvgDate } from "@/lib/format";
 import type { PoolStats } from "@/lib/poolStats";
 import { YourCallBadge } from "@/components/YourCallBadge";
 
@@ -19,6 +19,17 @@ export function Dashboard1d({
       <h1 className="mb-4 text-2xl font-hand">
         {Math.round(stats.boyPct)} / {Math.round(stats.girlPct)}
       </h1>
+
+      <div className="mb-2 flex gap-4 text-xs text-gray-600">
+        <span className="flex items-center gap-1">
+          <span className="inline-block h-2 w-2 rounded-full bg-blue-300" />
+          NIÑO
+        </span>
+        <span className="flex items-center gap-1">
+          <span className="inline-block h-2 w-2 rounded-full bg-pink-300" />
+          NIÑA
+        </span>
+      </div>
 
       <div className="mb-3 flex h-32 overflow-hidden rounded-lg border-2 border-black">
         <div
@@ -44,13 +55,9 @@ export function Dashboard1d({
       <YourCallBadge poolCode={poolCode} />
 
       <div className="mt-4 border-t border-dashed border-gray-400 pt-3">
-        <div className="mb-2 flex justify-between text-base">
+        <div className="flex justify-between text-base">
           <span>Fecha de llegada</span>
           <span>{formatAvgDate(stats.avgGuessDate)}</span>
-        </div>
-        <div className="flex justify-between text-base">
-          <span>Peso</span>
-          <span>{formatWeightKg(stats.avgWeightOz)}</span>
         </div>
       </div>
     </div>

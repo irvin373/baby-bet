@@ -5,3 +5,34 @@
 body {
   background-color: #f0eee9;
 }
+
+.cat-reveal-box {
+  animation:
+    cat-reveal-shake 0.5s ease-in-out infinite,
+    cat-reveal-flicker 1.2s steps(1, end) infinite;
+}
+
+.cat-reveal-cat {
+  animation: cat-reveal-flicker 1.2s steps(1, end) infinite reverse;
+}
+
+@keyframes cat-reveal-shake {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes cat-reveal-flicker {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}

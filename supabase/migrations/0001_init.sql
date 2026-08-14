@@ -13,7 +13,6 @@ create table bets (
   guest_name       text not null,
   pick             text not null check (pick in ('boy', 'girl')),
   guess_date       date not null,
-  guess_weight_oz  int,
   guess_length_in  numeric,
   created_at       timestamptz not null default now()
 );
@@ -41,7 +40,6 @@ returns table (
   boy_pct          numeric,
   girl_pct         numeric,
   avg_guess_date   date,
-  avg_weight_oz    numeric,
   avg_length_in    numeric,
   days_remaining   int
 )
@@ -56,7 +54,6 @@ as $$
     round(100.0 * count(b.id) filter (where b.pick = 'boy') / greatest(count(b.id), 1), 1),
     round(100.0 * count(b.id) filter (where b.pick = 'girl') / greatest(count(b.id), 1), 1),
     to_timestamp(avg(extract(epoch from b.guess_date)))::date,
-    avg(b.guess_weight_oz),
     avg(b.guess_length_in),
     greatest(0, (p.close_date - current_date))::int
   from pools p

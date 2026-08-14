@@ -1,17 +1,20 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { useRouter } from "next/navigation";
 import { submitBet } from "@/app/actions/submitBet";
 import { saveLocalBet } from "@/lib/localStorage";
-import { kgToOz } from "@/lib/format";
+import { ArrivalDateCalendar } from "@/components/ArrivalDateCalendar";
 
-export function BetForm({ poolCode }: { poolCode: string }) {
-  const router = useRouter();
+export function BetForm({
+  poolCode,
+  onSuccess,
+}: {
+  poolCode: string;
+  onSuccess: () => void;
+}) {
   const [pick, setPick] = useState<"boy" | "girl" | null>(null);
   const [guestName, setGuestName] = useState("");
   const [guessDate, setGuessDate] = useState("");
-  const [guessWeightKg, setGuessWeightKg] = useState("");
   const [guessLengthIn, setGuessLengthIn] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -25,13 +28,10 @@ export function BetForm({ poolCode }: { poolCode: string }) {
     setSubmitting(true);
     setError(null);
 
-    const guessWeightOz = String(kgToOz(Number(guessWeightKg)));
-
     const result = await submitBet(poolCode, {
       guestName,
       pick,
       guessDate,
-      guessWeightOz,
       guessLengthIn,
     });
 
@@ -45,10 +45,9 @@ export function BetForm({ poolCode }: { poolCode: string }) {
       guestName: guestName.trim(),
       pick,
       guessDate,
-      guessWeightOz: Number(guessWeightOz),
       guessLengthIn: guessLengthIn ? Number(guessLengthIn) : undefined,
     });
-    router.refresh();
+    onSuccess();
   }
 
   return (
@@ -69,46 +68,30 @@ export function BetForm({ poolCode }: { poolCode: string }) {
         <button
           type="button"
           onClick={() => setPick("boy")}
-          className={`rounded-lg border-2 p-4 text-center text-xl font-hand ${
-            pick === "boy"
+          className={`rounded-lg border-2 p-4 text-center text-xl font-hand ${pick === "boy"
               ? "border-black bg-blue-100"
               : "border-dashed border-gray-400 text-gray-500"
-          }`}
+            }`}
         >
           NIÑO
         </button>
         <button
           type="button"
           onClick={() => setPick("girl")}
-          className={`rounded-lg border-2 p-4 text-center text-xl font-hand ${
-            pick === "girl"
+          className={`rounded-lg border-2 p-4 text-center text-xl font-hand ${pick === "girl"
               ? "border-black bg-pink-100"
               : "border-dashed border-gray-400 text-gray-500"
-          }`}
+            }`}
         >
           NIÑA
         </button>
       </div>
 
       <label className="mb-1 block text-sm text-gray-600">Fecha de llegada</label>
-      <input
-        type="date"
-        className="mb-3 w-full border-b-2 border-black/80 bg-transparent py-1 text-lg outline-none"
-        value={guessDate}
-        onChange={(e) => setGuessDate(e.target.value)}
-      />
-
-      <label className="mb-1 block text-sm text-gray-600">Peso (kg)</label>
-      <input
-        type="number"
-        step="0.01"
-        className="mb-3 w-full border-b-2 border-black/80 bg-transparent py-1 text-lg outline-none"
-        value={guessWeightKg}
-        onChange={(e) => setGuessWeightKg(e.target.value)}
-      />
+      <ArrivalDateCalendar value={guessDate} onChange={setGuessDate} />
 
       <label className="mb-1 block text-sm text-gray-600">
-        Longitud (in, opcional)
+        Longitud (cm, opcional)
       </label>
       <input
         type="number"

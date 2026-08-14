@@ -12,7 +12,6 @@ export async function submitBet(
     guestName: string;
     pick: string;
     guessDate: string;
-    guessWeightOz: string;
     guessLengthIn: string;
   }
 ): Promise<SubmitBetResult> {
@@ -43,7 +42,6 @@ export async function submitBet(
     guest_name: validation.value.guestName,
     pick: validation.value.pick,
     guess_date: validation.value.guessDate,
-    guess_weight_oz: validation.value.guessWeightOz,
     guess_length_in: validation.value.guessLengthIn ?? null,
   });
 
