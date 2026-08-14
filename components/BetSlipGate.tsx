@@ -7,6 +7,7 @@ import { BetForm } from "@/components/BetForm";
 import { Dashboard1d } from "@/components/Dashboard1d";
 import { SchrodingerCatReveal } from "@/components/SchrodingerCatReveal";
 import type { PoolStats } from "@/lib/poolStats";
+import type { NameSuggestion } from "@/lib/nameSuggestions";
 
 const REVEAL_DURATION_MS = 1200;
 
@@ -15,9 +16,11 @@ type View = "checking" | "form" | "revealing" | "dashboard";
 export function BetSlipGate({
   poolCode,
   stats,
+  nameSuggestions,
 }: {
   poolCode: string;
   stats: PoolStats | null;
+  nameSuggestions: NameSuggestion[];
 }) {
   const router = useRouter();
   const [view, setView] = useState<View>("checking");
@@ -52,5 +55,11 @@ export function BetSlipGate({
     );
   }
 
-  return <Dashboard1d stats={stats} poolCode={poolCode} />;
+  return (
+    <Dashboard1d
+      stats={stats}
+      poolCode={poolCode}
+      nameSuggestions={nameSuggestions}
+    />
+  );
 }

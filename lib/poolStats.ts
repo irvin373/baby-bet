@@ -7,7 +7,6 @@ export type PoolStats = {
   boyPct: number;
   girlPct: number;
   avgGuessDate: string | null;
-  avgLengthIn: number | null;
   daysRemaining: number;
 };
 
@@ -18,7 +17,6 @@ type RawPoolStats = {
   boy_pct: number;
   girl_pct: number;
   avg_guess_date: string | null;
-  avg_length_in: number | null;
   days_remaining: number;
 };
 
@@ -39,7 +37,6 @@ export async function fetchPoolStats(poolCode: string): Promise<PoolStats | null
     boyPct: data.boy_pct,
     girlPct: data.girl_pct,
     avgGuessDate: data.avg_guess_date,
-    avgLengthIn: data.avg_length_in,
     daysRemaining: data.days_remaining,
   };
 }

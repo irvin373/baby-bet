@@ -1,13 +1,17 @@
 import { formatAvgDate } from "@/lib/format";
 import type { PoolStats } from "@/lib/poolStats";
+import type { NameSuggestion } from "@/lib/nameSuggestions";
 import { YourCallBadge } from "@/components/YourCallBadge";
+import { NameSuggestions } from "@/components/NameSuggestions";
 
 export function Dashboard1d({
   stats,
   poolCode,
+  nameSuggestions,
 }: {
   stats: PoolStats;
   poolCode: string;
+  nameSuggestions: NameSuggestion[];
 }) {
   return (
     <div className="mx-auto max-w-lg rounded-lg border border-black/10 bg-white p-4 shadow-sm">
@@ -60,6 +64,8 @@ export function Dashboard1d({
           <span>{formatAvgDate(stats.avgGuessDate)}</span>
         </div>
       </div>
+
+      <NameSuggestions poolCode={poolCode} suggestions={nameSuggestions} />
     </div>
   );
 }

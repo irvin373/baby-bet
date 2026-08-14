@@ -15,7 +15,6 @@ export function BetForm({
   const [pick, setPick] = useState<"boy" | "girl" | null>(null);
   const [guestName, setGuestName] = useState("");
   const [guessDate, setGuessDate] = useState("");
-  const [guessLengthIn, setGuessLengthIn] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -32,7 +31,6 @@ export function BetForm({
       guestName,
       pick,
       guessDate,
-      guessLengthIn,
     });
 
     setSubmitting(false);
@@ -45,7 +43,6 @@ export function BetForm({
       guestName: guestName.trim(),
       pick,
       guessDate,
-      guessLengthIn: guessLengthIn ? Number(guessLengthIn) : undefined,
     });
     onSuccess();
   }
@@ -89,16 +86,6 @@ export function BetForm({
 
       <label className="mb-1 block text-sm text-gray-600">Fecha de llegada</label>
       <ArrivalDateCalendar value={guessDate} onChange={setGuessDate} />
-
-      <label className="mb-1 block text-sm text-gray-600">
-        Longitud (cm, opcional)
-      </label>
-      <input
-        type="number"
-        className="mb-4 w-full border-b-2 border-dashed border-gray-400 bg-transparent py-1 text-lg text-gray-400 outline-none"
-        value={guessLengthIn}
-        onChange={(e) => setGuessLengthIn(e.target.value)}
-      />
 
       {error && <p className="mb-3 text-sm text-red-600">{error}</p>}
 

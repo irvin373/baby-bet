@@ -2,7 +2,6 @@ export type LocalBet = {
   guestName: string;
   pick: "boy" | "girl";
   guessDate: string;
-  guessLengthIn?: number;
 };
 
 function storageKey(poolCode: string): string {

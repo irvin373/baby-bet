@@ -4,7 +4,6 @@ export type BetInput = {
   guestName: string;
   pick: "boy" | "girl";
   guessDate: string;
-  guessLengthIn?: number;
 };
 
 export type ValidationResult =
@@ -17,7 +16,6 @@ export function validateBetInput(input: {
   guestName: unknown;
   pick: unknown;
   guessDate: unknown;
-  guessLengthIn?: unknown;
 }): ValidationResult {
   const guestName = typeof input.guestName === "string" ? input.guestName.trim() : "";
   if (!guestName) {
@@ -46,26 +44,12 @@ export function validateBetInput(input: {
     };
   }
 
-  let guessLengthIn: number | undefined;
-  const lengthProvided =
-    input.guessLengthIn !== undefined &&
-    input.guessLengthIn !== null &&
-    input.guessLengthIn !== "";
-  if (lengthProvided) {
-    const lengthNum = Number(input.guessLengthIn);
-    if (!Number.isFinite(lengthNum) || lengthNum <= 0) {
-      return { ok: false, error: "Ingresa una longitud válida." };
-    }
-    guessLengthIn = lengthNum;
-  }
-
   return {
     ok: true,
     value: {
       guestName,
       pick: input.pick,
       guessDate: input.guessDate,
-      guessLengthIn,
     },
   };
 }
