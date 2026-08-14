@@ -9,7 +9,7 @@ const patrickHand = Patrick_Hand({
 });
 
 export const metadata: Metadata = {
-  title: "Apuestas de Revelación de Género",
+  title: "Apuestas con Bebe",
 };
 
 export default function RootLayout({
