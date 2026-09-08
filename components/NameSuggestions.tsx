@@ -77,26 +77,24 @@ export function NameSuggestions({
       {error && <p className="mb-2 text-sm text-red-600">{error}</p>}
 
       {suggestions.length > 0 && (
-        <ul className="flex flex-col gap-1">
+        <ul className="flex flex-wrap gap-2">
           {suggestions.map((s) => {
             const voted = votedNames?.has(s.name) ?? true;
             return (
               <li
                 key={s.name}
-                className="flex items-center justify-between text-sm"
+                className="flex items-center gap-2 rounded-full border border-black/10 bg-white px-3 py-1 text-sm"
               >
                 <span>{s.name}</span>
-                <span className="flex items-center gap-2">
-                  <span className="text-gray-500">{s.votes}</span>
-                  <button
-                    type="button"
-                    onClick={() => handleVote(s.name)}
-                    disabled={voted || pending !== null}
-                    className="text-gray-500 disabled:opacity-30"
-                  >
-                    👍
-                  </button>
-                </span>
+                <span className="text-gray-500">{s.votes}</span>
+                <button
+                  type="button"
+                  onClick={() => handleVote(s.name)}
+                  disabled={voted || pending !== null}
+                  className="text-gray-500 disabled:opacity-30"
+                >
+                  👍
+                </button>
               </li>
             );
           })}

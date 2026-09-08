@@ -36,3 +36,41 @@ body {
     opacity: 0;
   }
 }
+
+.mystery-box-shake {
+  display: inline-block;
+  animation: mystery-box-shake 1.6s ease-in-out infinite;
+}
+
+@keyframes mystery-box-shake {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  10%,
+  30% {
+    transform: rotate(-6deg);
+  }
+  20%,
+  40% {
+    transform: rotate(6deg);
+  }
+  50% {
+    transform: rotate(0deg);
+  }
+}
+
+.mystery-box-reveal {
+  animation: mystery-box-pop 0.4s ease-out;
+}
+
+@keyframes mystery-box-pop {
+  0% {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
